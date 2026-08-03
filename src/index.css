@@ -1,0 +1,421 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Savorly Design Tokens — Tailwind v4 CSS-first theme
+   --------------------------------------------------------------------------
+   Everything in this file is a *design token*: colors, typography, spacing,
+   radius, shadows, breakpoints and motion. Components never hard-code raw
+   values — they reference these tokens, so the whole app restyles from here.
+
+   Tailwind v4 uses `@theme` (CSS variables + native Tailwind utilities).
+   Dark mode: `@custom-variant dark` (class-based) — toggled by the
+   ThemeProvider which flips `dark` on the <html> element.
+   ========================================================================== */
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* --------------------------------------------------------------------------
+   Theme tokens (auto-switch with the `dark` class)
+   -------------------------------------------------------------------------- */
+@theme {
+  /* ====== Color palette (semantic) ======================================
+     `--color-*` tokens generate utilities: bg-, text-, border-, ring-, etc.
+     Semantic names (background / foreground / muted / ...) keep components
+     theme-agnostic: swap values below and the whole app re-themes.
+     ===================================================================== */
+  /* Surfaces */
+  --color-background: hsl(0 0% 100%);
+  --color-foreground: hsl(20 14% 8%);
+  --color-card: hsl(0 0% 100%);
+  --color-card-foreground: hsl(20 14% 8%);
+  --color-popover: hsl(0 0% 100%);
+  --color-popover-foreground: hsl(20 14% 8%);
+
+  /* Brand — warm orange, food appetite */
+  --color-primary: hsl(24 95% 53%);
+  --color-primary-foreground: hsl(0 0% 100%);
+  --color-primary-hover: hsl(22 93% 48%);
+  --color-primary-soft: hsl(24 95% 95%);
+
+  /* Secondary — warm sand */
+  --color-secondary: hsl(30 20% 94%);
+  --color-secondary-foreground: hsl(20 14% 12%);
+  --color-secondary-hover: hsl(30 18% 88%);
+
+  /* Accent — deep espresso brown */
+  --color-accent: hsl(24 30% 18%);
+  --color-accent-foreground: hsl(30 25% 98%);
+  --color-accent-hover: hsl(24 30% 12%);
+
+  /* Feedback */
+  --color-success: hsl(145 70% 36%);
+  --color-success-foreground: hsl(0 0% 100%);
+  --color-warning: hsl(38 92% 52%);
+  --color-warning-foreground: hsl(24 30% 12%);
+  --color-destructive: hsl(0 72% 51%);
+  --color-destructive-foreground: hsl(0 0% 100%);
+  --color-destructive-soft: hsl(0 75% 95%);
+
+  /* Neutrals — borders, muted text, hairline dividers */
+  --color-muted: hsl(24 10% 93%);
+  --color-muted-foreground: hsl(25 8% 44%);
+  --color-border: hsl(24 12% 88%);
+  --color-input: hsl(24 12% 86%);
+  --color-ring: hsl(24 95% 53%);
+
+  /* Specials */
+  --color-background-soft: hsl(28 60% 97%);
+  --color-highlight: hsl(45 96% 55%);
+
+  /* ====== Typography =====================================================
+     Display: Sora (geometric, rounded — brand headlines)
+     Body:    Plus Jakarta Sans (humanist, highly legible — UI + paragraphs)
+     ===================================================================== */
+  --font-display: "Sora", "Plus Jakarta Sans", ui-sans-serif, system-ui,
+    sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+
+  /* Fluid display scale (min→max; `[..]` = CSS clamp) */
+  --text-display: [clamp(2.5rem, 6vw, 4.5rem)];
+  --text-display--line-height: 1.05;
+  --text-display--letter-spacing: -0.025em;
+  --text-display--font-weight: 700;
+
+  --text-h1: [clamp(2rem, 4.5vw, 3rem)];
+  --text-h1--line-height: 1.12;
+  --text-h1--letter-spacing: -0.02em;
+  --text-h1--font-weight: 700;
+
+  --text-h2: [clamp(1.5rem, 3.5vw, 2.25rem)];
+  --text-h2--line-height: 1.2;
+  --text-h2--letter-spacing: -0.015em;
+  --text-h2--font-weight: 700;
+
+  --text-h3: [clamp(1.25rem, 2.5vw, 1.5rem)];
+  --text-h3--line-height: 1.3;
+  --text-h3--letter-spacing: -0.01em;
+  --text-h3--font-weight: 600;
+
+  --text-h4: 1.125rem;
+  --text-h4--line-height: 1.4;
+  --text-h4--font-weight: 600;
+
+  --text-body-lg: 1.0625rem;
+  --text-body-lg--line-height: 1.7;
+
+  --text-body: 1rem;
+  --text-body--line-height: 1.6;
+
+  --text-body-sm: 0.875rem;
+  --text-body-sm--line-height: 1.55;
+
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1.45;
+  --text-caption--letter-spacing: 0.02em;
+
+  --text-overline: 0.6875rem;
+  --text-overline--line-height: 1.2;
+  --text-overline--letter-spacing: 0.14em;
+  --text-overline--font-weight: 700;
+  --text-overline--text-transform: uppercase;
+
+  /* ====== Container (page gutters) ====================================== */
+  --container-page: 72rem;
+  --container-narrow: 48rem;
+
+  /* ====== Border radius ================================================= */
+  --radius-xs: 0.375rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-2xl: 2rem;
+  --radius-full: 9999px;
+
+  /* ====== Shadows ======================================================== */
+  --shadow-xs: 0 1px 2px rgb(28 25 23 / 0.06);
+  --shadow-sm: 0 1px 3px rgb(28 25 23 / 0.08), 0 1px 2px rgb(28 25 23 / 0.04);
+  --shadow-md: 0 4px 6px -1px rgb(28 25 23 / 0.08),
+    0 2px 4px -2px rgb(28 25 23 / 0.05);
+  --shadow-lg: 0 10px 15px -3px rgb(28 25 23 / 0.1),
+    0 4px 6px -4px rgb(28 25 23 / 0.06);
+  --shadow-xl: 0 20px 25px -5px rgb(28 25 23 / 0.12),
+    0 8px 10px -6px rgb(28 25 23 / 0.08);
+  --shadow-2xl: 0 25px 50px -12px rgb(28 25 23 / 0.25);
+  --shadow-glow: 0 0 0 1px rgb(249 115 22 / 0.12), 0 8px 30px rgb(249 115 22 / 0.2);
+  --shadow-inner: inset 0 2px 4px 0 rgb(28 25 23 / 0.06);
+
+  /* ====== Motion (Framer Motion presets) ================================= */
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --animate-fade-in: fade-in 0.4s var(--ease-out) both;
+  --animate-fade-up: fade-up 0.5s var(--ease-out) both;
+  --animate-fade-down: fade-down 0.5s var(--ease-out) both;
+  --animate-zoom-in: zoom-in 0.4s var(--ease-out) both;
+  --animate-slide-in-right: slide-in-right 0.45s var(--ease-out) both;
+  --animate-shimmer: shimmer 1.8s linear infinite;
+  --animate-pulse-soft: pulse-soft 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+
+  /* ====== Responsive breakpoints ========================================
+     Overridden below in a plain `@theme` block so they land in
+     `--breakpoint-*` and generate sm:/md:/lg:/xl: variants (mobile-first).
+     ===================================================================== */
+}
+
+/* Breakpoints *must* live in their own @theme block (Tailwind v4 rule). */
+@theme {
+  --breakpoint-xs: 30rem; /* 480px  — small phones            */
+  --breakpoint-sm: 40rem; /* 640px  — large phones / portrait */
+  --breakpoint-md: 48rem; /* 768px  — tablets                 */
+  --breakpoint-lg: 64rem; /* 1024px — laptops / landscape     */
+  --breakpoint-xl: 80rem; /* 1280px — desktops                */
+  --breakpoint-2xl: 96rem; /* 1536px — widescreens           */
+}
+
+/* --------------------------------------------------------------------------
+   Dark mode — override the semantic tokens for `.dark`
+   -------------------------------------------------------------------------- */
+@theme inline {
+  /* `inline` = resolve var() at build time; keeps `dark:` classes working
+     inside the @theme tokens below. */
+}
+
+.dark {
+  --color-background: hsl(24 12% 7%);
+  --color-foreground: hsl(30 25% 96%);
+  --color-card: hsl(24 14% 10%);
+  --color-card-foreground: hsl(30 25% 96%);
+  --color-popover: hsl(24 14% 10%);
+  --color-popover-foreground: hsl(30 25% 96%);
+
+  --color-primary: hsl(24 95% 56%);
+  --color-primary-foreground: hsl(24 30% 12%);
+  --color-primary-hover: hsl(22 93% 62%);
+  --color-primary-soft: hsl(24 30% 18%);
+
+  --color-secondary: hsl(24 14% 14%);
+  --color-secondary-foreground: hsl(30 25% 94%);
+  --color-secondary-hover: hsl(24 14% 18%);
+
+  --color-accent: hsl(30 18% 88%);
+  --color-accent-foreground: hsl(24 30% 10%);
+  --color-accent-hover: hsl(30 22% 96%);
+
+  --color-success: hsl(150 60% 48%);
+  --color-success-foreground: hsl(0 0% 100%);
+  --color-warning: hsl(40 95% 60%);
+  --color-warning-foreground: hsl(24 30% 12%);
+  --color-destructive: hsl(0 72% 58%);
+  --color-destructive-foreground: hsl(0 0% 100%);
+  --color-destructive-soft: hsl(0 45% 18%);
+
+  --color-muted: hsl(24 14% 15%);
+  --color-muted-foreground: hsl(30 10% 62%);
+  --color-border: hsl(24 14% 20%);
+  --color-input: hsl(24 14% 22%);
+  --color-ring: hsl(24 95% 56%);
+
+  --color-background-soft: hsl(24 14% 9%);
+  --color-highlight: hsl(45 96% 58%);
+
+  --shadow-xs: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-sm: 0 1px 3px rgb(0 0 0 / 0.5), 0 1px 2px rgb(0 0 0 / 0.3);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.5),
+    0 2px 4px -2px rgb(0 0 0 / 0.4);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.55),
+    0 4px 6px -4px rgb(0 0 0 / 0.4);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.6),
+    0 8px 10px -6px rgb(0 0 0 / 0.45);
+  --shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / 0.7);
+  --shadow-glow: 0 0 0 1px rgb(249 115 22 / 0.2), 0 8px 30px rgb(249 115 22 / 0.25);
+  --shadow-inner: inset 0 2px 4px 0 rgb(0 0 0 / 0.5);
+}
+
+/* --------------------------------------------------------------------------
+   Base layer — reset polish, focus rings, scrollbar, selection, utilities.
+   -------------------------------------------------------------------------- */
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Accessible focus ring — visible in light *and* dark mode. */
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+    border-radius: var(--radius-xs);
+  }
+
+  ::selection {
+    background-color: var(--color-primary);
+    color: var(--color-primary-foreground);
+  }
+
+  /* Slim, theme-aware scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-muted);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-muted-foreground);
+    border-radius: var(--radius-full);
+    border: 2px solid var(--color-muted);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-primary);
+  }
+
+  /* Reduce motion — respect OS preference for vestibular safety. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Utilities — glassmorphism, gradients, and layout helpers.
+   Components reference these via `@utility` so JIT scans them reliably.
+   -------------------------------------------------------------------------- */
+
+/* Glassmorphism — frosted translucent surface with hairline highlight. */
+@utility glass {
+  background: color-mix(
+    in srgb,
+    var(--color-card) 72%,
+    transparent
+  );
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid
+    color-mix(in srgb, var(--color-border) 70%, transparent);
+}
+
+@utility glass-strong {
+  background: color-mix(
+    in srgb,
+    var(--color-card) 88%,
+    transparent
+  );
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid var(--color-border);
+}
+
+/* Gradient utilities — brand gradients, never generic purple/blue. */
+@utility gradient-brand {
+  background-image: linear-gradient(
+    135deg,
+    hsl(24 95% 53%) 0%,
+    hsl(22 100% 52%) 55%,
+    hsl(38 96% 52%) 100%
+  );
+}
+
+@utility gradient-warm {
+  background-image: linear-gradient(
+    135deg,
+    hsl(30 30% 96%) 0%,
+    hsl(28 60% 91%) 100%
+  );
+}
+
+@utility gradient-text {
+  background-image: linear-gradient(
+    115deg,
+    hsl(24 95% 53%) 0%,
+    hsl(38 96% 52%) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility gradient-surface {
+  background-image: linear-gradient(
+    180deg,
+    var(--color-background-soft) 0%,
+    transparent 100%
+  );
+}
+
+/* Layout helpers */
+@utility container-page {
+  width: 100%;
+  margin-inline: auto;
+  max-width: var(--container-page);
+  padding-inline: 1.25rem;
+  @media (min-width: 40rem) {
+    padding-inline: 2rem;
+  }
+  @media (min-width: 64rem) {
+    padding-inline: 3rem;
+  }
+}
+
+@utility hide-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Keyframes referenced by --animate-* tokens above.
+   -------------------------------------------------------------------------- */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fade-down {
+  from { opacity: 0; transform: translateY(-12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes zoom-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes slide-in-right {
+  from { opacity: 0; transform: translateX(24px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes shimmer {
+  from { background-position: -200% 0; }
+  to { background-position: 200% 0; }
+}
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}

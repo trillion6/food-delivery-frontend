@@ -1,0 +1,40 @@
+import * as React from 'react';
+import { motion } from 'framer-motion';
+
+interface MagneticButtonProps extends React.ComponentPropsWithoutRef<typeof motion.div> {
+  children: React.ReactNode;
+  strength?: number;
+}
+
+export function MagneticButton({ children, strength = 0.5, className = '', ...props }: MagneticButtonProps) {
+  const ref = React.useRef<HTMLDivElement>(null);
+  const [position, setPosition] = React.useState({ x: 0, y: 0 });
+
+  const handleMouse = (e: React.MouseEvent<HTMLDivElement>) => {
+    const { clientX, clientY } = e;
+    const { height, width, left, top } = ref.current!.getBoundingClientRect();
+    const middleX = clientX - (left + width / 2);
+    const middleY = clientY - (top + height / 2);
+    setPosition({ x: middleX * strength, y: middleY * strength });
+  };
+
+  const reset = () => {
+    setPosition({ x: 0, y: 0 });
+  };
+
+  const { x, y } = position;
+
+  return (
+    <motion.div
+      ref={ref}
+      onMouseMove={handleMouse}
+      onMouseLeave={reset}
+      animate={{ x, y }}
+      transition={{ type: "spring", stiffness: 150, damping: 15, mass: 0.1 }}
+      className={`inline-block ${className}`}
+      {...props}
+    >
+      {children}
+    </motion.div>
+  );
+}
